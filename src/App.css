@@ -1,7 +1,84 @@
-body {
-  background: linear-gradient(to right, #000208, #4a4949);
-  /* background: linear-gradient(to left, #080e26, #495177); */
-
-  background-repeat: no-repeat;
+.app {
+  position: relative;
   min-height: 100vh;
+  isolation: isolate;
+  overflow: clip;
 }
+
+/* Halos bleus fixes : profondeur sans surcharger le contenu. */
+.app__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+      900px 620px at 10% -12%,
+      rgba(6, 108, 212, 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      720px 520px at 92% 4%,
+      rgba(6, 108, 212, 0.14),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 640px at 50% 112%,
+      rgba(6, 108, 212, 0.16),
+      transparent 64%
+    ),
+    var(--bg);
+}
+
+[data-theme="light"] .app__bg {
+  background: radial-gradient(
+      900px 620px at 10% -12%,
+      rgba(6, 108, 212, 0.14),
+      transparent 62%
+    ),
+    radial-gradient(
+      720px 520px at 92% 4%,
+      rgba(6, 108, 212, 0.1),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 640px at 50% 112%,
+      rgba(6, 108, 212, 0.08),
+      transparent 64%
+    ),
+    var(--bg);
+}
+
+/* Grille technique, estompée sur les bords. */
+.app__grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to right,
+      var(--border) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 62% at 50% 0%,
+    #000 18%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 62% at 50% 0%,
+    #000 18%,
+    transparent 78%
+  );
+  opacity: 0.55;
+}
+
+[data-theme="light"] .app__grid {
+  opacity: 0.4;
+}
+
+main {
+  display: block;
+}
+

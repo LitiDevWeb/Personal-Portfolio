@@ -2,6 +2,26 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## CV (PDF)
+
+Le CV est généré côté client avec jsPDF (`src/utils/generateCV.js`) à partir des
+données de `src/data/portfolio.js`.
+
+### Photo du CV
+
+Déposez une photo d'identité dans `public/` sous l'un de ces noms :
+
+- `public/photo.jpg` (recommandé, format portrait)
+- `public/photo.jpeg`
+- `public/photo.png`
+
+Le fichier est détecté automatiquement au moment de la génération : il est
+cadré en haut à gauche de la première page, et le bloc nom / poste /
+coordonnées se place à sa droite (les coordonnées passent sur deux lignes
+équilibrées pour rester dans la colonne de texte). Si aucun fichier n'est
+présent (ou s'il est illisible), le CV est généré sans photo : la génération
+ne bloque jamais.
+
 ## Available Scripts
 
 In the project directory, you can run:

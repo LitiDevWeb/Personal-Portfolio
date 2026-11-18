@@ -1,30 +1,51 @@
+import React from "react";
 import "./App.css";
-import NavBar from "./components/NavBar";
-import { BrowserRouter as Router } from "react-router-dom";
-import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Projects from "./pages/Projects";
-import Services from "./pages/Services";
-import Contact from "./pages/Contact";
-import Certifications from "./pages/Certifications";
+import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
+import Navbar from "./components/Navbar";
+import CommandPalette from "./components/CommandPalette";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Certifications from "./components/Certifications";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import Chatbot from "./components/Chatbot";
 
-function App() {
+function Site() {
+  const { lang } = usePortfolio();
+
   return (
     <>
-      <Router>
-        <NavBar />
-        <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/about" element={<About />}></Route>
-          <Route path="/projects" element={<Projects />}></Route>
-          <Route path="/services" element={<Services />}></Route>
-          <Route path="/contact" element={<Contact />}></Route>
-          <Route path="/certifications" element={<Certifications />}></Route>
-        </Routes>
-      </Router>
+      <a className="skip-link" href="#main">
+        {lang === "fr" ? "Aller au contenu principal" : "Skip to main content"}
+      </a>
+      <div className="app">
+        <div className="app__bg" aria-hidden="true" />
+        <div className="app__grid" aria-hidden="true" />
+        <Navbar />
+        <CommandPalette />
+        <main id="main">
+          <Hero />
+          <About />
+          <Experience />
+          <Skills />
+          <Projects />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+      <Chatbot />
     </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <PortfolioProvider>
+      <Site />
+    </PortfolioProvider>
+  );
+}

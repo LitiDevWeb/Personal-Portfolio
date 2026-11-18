@@ -1,43 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+
+    <title>Litissia Hadjout — Développeuse Full Stack Java / Angular</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Portfolio de Litissia Hadjout, développeuse full stack Java / Spring Boot et Angular basée en France : plateformes sécurisées, architectures microservices et interfaces soignées."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/2.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="icon" href="./2.png" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="author" content="Litissia Hadjout" />
+    <meta
+      name="keywords"
+      content="Litissia Hadjout, développeuse full stack, Java, Spring Boot, Angular, microservices, Keycloak, France, Paris, Île-de-France, portfolio"
+    />
+    <meta name="theme-color" content="#05080f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Sia's Portfolio</title>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Litissia Hadjout" />
+    <meta
+      property="og:title"
+      content="Litissia Hadjout — Développeuse Full Stack Java / Angular"
+    />
+    <meta
+      property="og:description"
+      content="Plateformes robustes, sécurisées et pensées pour durer. Portfolio de Litissia Hadjout, développeuse full stack Java / Angular."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/Logo.png" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Litissia Hadjout — Développeuse Full Stack Java / Angular"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfolio de Litissia Hadjout : Java, Spring Boot, Angular, microservices et produits pensés pour durer."
+    />
+    <meta name="twitter:image" content="%PUBLIC_URL%/Logo.png" />
+
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Applique le thème et la langue avant le premier rendu (évite le flash). -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("lh-theme");
+          var lang = localStorage.getItem("lh-lang");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+          if (lang === "fr" || lang === "en") {
+            document.documentElement.setAttribute("lang", lang);
+          }
+        } catch (error) {
+          /* stockage indisponible : on garde les valeurs par défaut */
+        }
+      })();
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      Ce portfolio nécessite JavaScript pour s’afficher. This portfolio requires
+      JavaScript to run.
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

@@ -1,0 +1,195 @@
+.xp__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+.xp__item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.xp__rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.xp__rail::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: -28px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--border-strong),
+    var(--border) 60%,
+    transparent
+  );
+}
+
+.xp__item:last-child .xp__rail::before {
+  display: none;
+}
+
+.xp__dot {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-top: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+/* ------------------------------- Carte ------------------------------- */
+.xp__card {
+  padding: clamp(20px, 3.2vw, 32px);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.xp__card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.xp__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.xp__heading {
+  min-width: 0;
+}
+
+.xp__role {
+  margin-bottom: 7px;
+  font-size: clamp(1.1rem, 2.1vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.xp__company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.xp__company .chip {
+  font-size: 0.64rem;
+  padding: 3px 9px;
+  color: var(--muted);
+}
+
+.xp__project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 9px;
+  margin-bottom: 10px;
+  padding: 9px 13px;
+  border-left: 2px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--primary-soft);
+}
+
+.xp__project-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.xp__project strong {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.xp__project-desc {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.xp__summary {
+  font-size: 0.89rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.xp__block {
+  margin-top: 18px;
+}
+
+.xp__block-title {
+  margin-bottom: 11px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.xp__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 24px;
+}
+
+.xp__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.xp__list svg {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  color: var(--primary);
+}
+
+.xp__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .xp__item {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .xp__dot {
+    margin-top: 24px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .xp__head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .xp__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
